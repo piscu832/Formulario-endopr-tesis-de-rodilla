@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Técnico de Endoprótesis de Rodilla | Villalba Implantes</title>
+    <meta name="description" content="Formulario digital e interactivo para la confección y especificación de Endoprótesis Modulares de Rodilla - Villalba Hnos. Implantes.">
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="light-theme">
+    <!-- Web Header -->
+    <header class="app-header no-print">
+        <div class="header-container">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" class="svg-logo">
+                        <polygon points="50,15 15,80 85,80" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+                        <polygon points="50,32 30,70 70,70" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">VILLALBA</span>
+                    <span class="brand-sub">IMPLANTES E INSTRUMENTAL QUIRÚRGICO</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-btn" title="Alternar tema">
+                    <i data-lucide="moon" class="icon-moon"></i>
+                    <i data-lucide="sun" class="icon-sun"></i>
+                </button>
+                <button id="quick-print" class="btn btn-secondary flex items-center gap-2">
+                    <i data-lucide="printer"></i>
+                    <span>Imprimir / Guardar PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print Header (Hidden on Web, visible only when printing) -->
+    <div class="print-only print-header-layout">
+        <div class="print-header-top">
+            <div class="print-logo-box">
+                <svg viewBox="0 0 100 100" width="40" height="40" style="color: #1c3f87;">
+                    <polygon points="50,15 15,80 85,80" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+                    <polygon points="50,32 30,70 70,70" fill="currentColor"/>
+                </svg>
+                <div class="print-brand-text">
+                    <div style="font-size: 16px; font-weight: 800; tracking-wider; font-family: 'Outfit', sans-serif; color: #1c3f87;">VILLALBA</div>
+                    <div style="font-size: 6px; font-weight: 700; color: #64748b; tracking-widest;">IMPLANTES E INSTRUMENTAL QUIRÚRGICO</div>
+                </div>
+            </div>
+            <div class="print-title-box">
+                <h1>FORMULARIO DE ENDOPRÓTESIS</h1>
+                <p>Formulario para confección de Endoprótesis de Rodilla</p>
+            </div>
+        </div>
+        <div class="print-meta-grid">
+            <div class="print-meta-item">
+                <span class="label">N° de Formulario:</span>
+                <span class="value" id="print-form-number">______</span>
+            </div>
+            <div class="print-meta-item">
+                <span class="label">Fecha de Solicitud:</span>
+                <span class="value" id="print-request-date">____ / ____ / ______</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="app-main">
+        <div class="app-container">
+            
+            <!-- Sidebar Navigation (Wizard progress tracker) -->
+            <aside class="app-sidebar no-print">
+                <div class="sidebar-card">
+                    <h2 class="sidebar-title">Confección de Prótesis</h2>
+                    <p class="sidebar-desc">Complete el formulario técnico interactivo paso a paso.</p>
+                    
+                    <ul class="steps-list">
+                        <li class="step-item active" data-step="1">
+                            <div class="step-num">1</div>
+                            <div class="step-label">
+                                <span class="step-title">Solicitante</span>
+                                <span class="step-subtitle">Información general y paciente</span>
+                            </div>
+                            <i data-lucide="check-circle" class="step-check-icon"></i>
+                        </li>
+                        <li class="step-item" data-step="2">
+                            <div class="step-num">2</div>
+                            <div class="step-label">
+                                <span class="step-title">Parte Femoral</span>
+                                <span class="step-subtitle">Orientación, bloque y vástago</span>
+                            </div>
+                            <i data-lucide="check-circle" class="step-check-icon"></i>
+                        </li>
+                        <li class="step-item" data-step="3">
+                            <div class="step-num">3</div>
+                            <div class="step-label">
+                                <span class="step-title">Parte Tibial</span>
+                                <span class="step-subtitle">Largo polietileno y vástago</span>
+                            </div>
+                            <i data-lucide="check-circle" class="step-check-icon"></i>
+                        </li>
+                        <li class="step-item" data-step="4">
+                            <div class="step-num">4</div>
+                            <div class="step-label">
+                                <span class="step-title">Observaciones</span>
+                                <span class="step-subtitle">Firmas de conformidad</span>
+                            </div>
+                            <i data-lucide="check-circle" class="step-check-icon"></i>
+                        </li>
+                    </ul>
+                    
+                    <div class="sidebar-footer">
+                        <div class="logistics-badge">
+                            <span class="pulse-dot"></span>
+                            <span>Trazabilidad ANMAT Garantizada</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Form Workspace -->
+            <section class="form-workspace">
+                
+                <!-- Importante Warning Message (Always visible on web, specialized in print) -->
+                <div class="alert alert-warning">
+                    <div class="alert-icon">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <strong>IMPORTANTE:</strong> El formulario debe completarse en su totalidad. La falta de información puede generar demoras o la devolución del mismo. No se avanzará con el proceso de fabricación hasta que todos los campos estén debidamente completos.
+                    </div>
+                </div>
+
+                <form id="endoprosthesis-form" novalidate>
+                    
+                    <!-- STEP 1: SOLICITANTE -->
+                    <div class="form-step active" data-step="1">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon"><i data-lucide="user-cog"></i></div>
+                                <div>
+                                    <h3 class="card-title">Información del Solicitante</h3>
+                                    <p class="card-subtitle">Detalles administrativos y de control quirúrgico</p>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-6 mt-4">
+                                <div class="form-group">
+                                    <label for="form-number">Número de Formulario <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="hash" class="input-icon"></i>
+                                        <input type="text" id="form-number" name="form_number" placeholder="Ej. 10452/2026" required>
+                                    </div>
+                                    <span class="error-msg">Este campo es obligatorio</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="request-date">Fecha de Solicitud <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="calendar" class="input-icon"></i>
+                                        <input type="date" id="request-date" name="request_date" required>
+                                    </div>
+                                    <span class="error-msg">Seleccione una fecha válida</span>
+                                </div>
+                            </div>
+                            
+                            <hr class="divider">
+                            
+                            <div class="grid grid-cols-1 gap-6">
+                                <div class="form-group">
+                                    <label for="service-name">Nombre del Servicio / Institución <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="building" class="input-icon"></i>
+                                        <input type="text" id="service-name" name="service_name" placeholder="Ej. Hospital General de Agudos - Traumatología" required>
+                                    </div>
+                                    <span class="error-msg">Ingrese el nombre del servicio u hospital</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6 mt-4">
+                                <div class="form-group">
+                                    <label for="surgeon-name">Cirujano Cargo <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="user"></i>
+                                        <input type="text" id="surgeon-name" name="surgeon_name" placeholder="Nombre completo" required>
+                                    </div>
+                                    <span class="error-msg">Ingrese el nombre del cirujano</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="surgery-date">Fecha de Cirugía <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="calendar-plus"></i>
+                                        <input type="date" id="surgery-date" name="surgery_date" required>
+                                    </div>
+                                    <span class="error-msg">Seleccione la fecha programada</span>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+                            <h4 class="section-subtitle">Datos del Paciente</h4>
+
+                            <div class="grid grid-cols-1 gap-6">
+                                <div class="form-group">
+                                    <label for="patient-name">Nombre del Paciente <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="heart"></i>
+                                        <input type="text" id="patient-name" name="patient_name" placeholder="Nombre y Apellido" required>
+                                    </div>
+                                    <span class="error-msg">Ingrese el nombre del paciente</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-6 mt-4">
+                                <div class="form-group">
+                                    <label for="patient-age">Edad <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="patient-age" name="patient_age" placeholder="Años" min="1" max="120" required>
+                                    </div>
+                                    <span class="error-msg">Edad inválida</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patient-sex">Sexo <span class="req">*</span></label>
+                                    <div class="input-wrapper select-wrapper">
+                                        <select id="patient-sex" name="patient_sex" required>
+                                            <option value="" disabled selected>Seleccione...</option>
+                                            <option value="Masculino">Masculino</option>
+                                            <option value="Femenino">Femenino</option>
+                                        </select>
+                                    </div>
+                                    <span class="error-msg">Seleccione sexo</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patient-weight">Peso (kg) <span class="req">*</span></label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="patient-weight" name="patient_weight" placeholder="Kg" min="10" max="250" required>
+                                    </div>
+                                    <span class="error-msg">Peso inválido</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions no-print">
+                            <div class="flex-spacer"></div>
+                            <button type="button" class="btn btn-primary next-step flex items-center gap-2">
+                                <span>Siguiente: Parte Femoral</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: CONFIGURACIÓN FEMORAL -->
+                    <div class="form-step" data-step="2">
+                        <div class="split-layout">
+                            <div class="form-controls">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <div class="card-icon"><i data-lucide="activity"></i></div>
+                                        <div>
+                                            <h3 class="card-title">1. Femoral</h3>
+                                            <p class="card-subtitle">Orientación y dimensiones de la estructura femoral</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 1.1 Orientación -->
+                                    <div class="form-group mt-4">
+                                        <label class="label-group">1.1. Orientación <span class="req">*</span></label>
+                                        <div class="card-selector-grid cols-2">
+                                            <label class="selector-card">
+                                                <input type="radio" name="femoral_orientation" value="Izquierdo" required>
+                                                <div class="selector-content">
+                                                    <span class="title">Izquierdo</span>
+                                                </div>
+                                            </label>
+                                            <label class="selector-card">
+                                                <input type="radio" name="femoral_orientation" value="Derecho">
+                                                <div class="selector-content">
+                                                    <span class="title">Derecho</span>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <span class="error-msg">Seleccione orientación</span>
+                                    </div>
+
+                                    <!-- 1.2 Dimensión D -->
+                                    <div class="form-group mt-6">
+                                        <label class="label-group">1.2. Dimensión (D) mm <span class="req">*</span></label>
+                                        <div class="card-selector-grid cols-2">
+                                            <label class="selector-card" data-diagram-trigger="D" data-val="58">
+                                                <input type="radio" name="femoral_d" value="58" required>
+                                                <div class="selector-content">
+                                                    <span class="title">58 mm</span>
+                                                </div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="D" data-val="65">
+                                                <input type="radio" name="femoral_d" value="65">
+                                                <div class="selector-content">
+                                                    <span class="title">65 mm</span>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <span class="error-msg">Seleccione dimensión (D)</span>
+                                    </div>
+                                </div>
+
+                                <div class="card mt-6">
+                                    <div class="card-header">
+                                        <div class="card-icon"><i data-lucide="layers"></i></div>
+                                        <div>
+                                            <h3 class="card-title">2. Reemplazo Femoral Distal</h3>
+                                            <p class="card-subtitle">Alturas de polietileno, aros y vástago femoral</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2.1 Largo de polietileno D1 -->
+                                    <div class="form-group mt-4">
+                                        <label class="label-group">2.1. Largo de polietileno en fémur (D1) mm <span class="req">*</span></label>
+                                        <div class="card-selector-grid cols-3">
+                                            <label class="selector-card" data-diagram-trigger="D1" data-val="100">
+                                                <input type="radio" name="femoral_d1" value="100" required>
+                                                <div class="selector-content"><span class="title">100 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="D1" data-val="120">
+                                                <input type="radio" name="femoral_d1" value="120">
+                                                <div class="selector-content"><span class="title">120 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="D1" data-val="140">
+                                                <input type="radio" name="femoral_d1" value="140">
+                                                <div class="selector-content"><span class="title">140 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="D1" data-val="160">
+                                                <input type="radio" name="femoral_d1" value="160">
+                                                <div class="selector-content"><span class="title">160 mm</span></div>
+                                            </label>
+                                            <label class="selector-card col-span-2" data-diagram-trigger="D1" data-val="otro">
+                                                <input type="radio" name="femoral_d1" id="femoral_d1_otro_radio" value="Otro">
+                                                <div class="selector-content flex-row justify-between items-center gap-3">
+                                                    <span class="title">Otro (mm)</span>
+                                                    <input type="number" id="femoral_d1_otro" name="femoral_d1_otro_val" placeholder="Medida..." min="1" max="500" disabled class="card-inline-input">
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <span class="error-msg">Seleccione largo (D1)</span>
+                                    </div>
+
+                                    <!-- 2.2 Aros Suplementarios Info -->
+                                    <div class="info-bubble mt-4">
+                                        <div class="bubble-icon"><i data-lucide="info"></i></div>
+                                        <div class="bubble-text">
+                                            <strong>2.2 Aros Suplementarios:</strong> El reemplazo proximal femoral incluye 3 Aros suplementarios de diámetro <strong>Ø36.5 mm</strong>, de largos <strong>13, 16 y 19 mm</strong>.
+                                        </div>
+                                    </div>
+
+                                    <!-- 2.3 Largo del vástago Femoral V1 -->
+                                    <div class="form-group mt-6">
+                                        <label for="femoral_v1">2.3. Largo del vástago Femoral (V1) mm <span class="req">*</span></label>
+                                        <p class="field-desc">La medida se toma desde el polietileno en adelante según croquis.</p>
+                                        <div class="input-wrapper" data-diagram-trigger="V1">
+                                            <input type="number" id="femoral_v1" name="femoral_v1" placeholder="Ej. 130" min="1" max="400" required class="input-focused-trigger">
+                                            <span class="input-suffix">mm</span>
+                                        </div>
+                                        <span class="error-msg">Ingrese un largo para el vástago (V1)</span>
+                                    </div>
+
+                                    <!-- 2.4 Diámetro del vástago Femoral ØA -->
+                                    <div class="form-group mt-6">
+                                        <label class="label-group">2.4. Diámetro del vástago Femoral (ØA) mm <span class="req">*</span></label>
+                                        <div class="card-selector-grid cols-2">
+                                            <label class="selector-card" data-diagram-trigger="A" data-val="12">
+                                                <input type="radio" name="femoral_a" value="12 mm (Estándar)" required>
+                                                <div class="selector-content"><span class="title">12 mm <small>(Estándar)</small></span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="A" data-val="10.5">
+                                                <input type="radio" name="femoral_a" value="10,5 mm">
+                                                <div class="selector-content"><span class="title">10,5 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="A" data-val="11">
+                                                <input type="radio" name="femoral_a" value="11 mm">
+                                                <div class="selector-content"><span class="title">11 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="A" data-val="12.5">
+                                                <input type="radio" name="femoral_a" value="12,5 mm (Especial)">
+                                                <div class="selector-content"><span class="title">12,5 mm <small>(Especial)</small></span></div>
+                                            </label>
+                                        </div>
+                                        <span class="error-msg">Seleccione diámetro (ØA)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- SVG FEMORAL DIAGRAMS -->
+                            <div class="visualizer no-print">
+                                <div class="visualizer-sticky">
+                                    <div class="visualizer-card">
+                                        <div class="visualizer-header">
+                                            <i data-lucide="eye" class="text-secondary"></i>
+                                            <h4>Croquis Femoral Interactivo</h4>
+                                        </div>
+                                        
+                                        <!-- Axial View (D) -->
+                                        <div class="svg-container py-4 border-b border-slate-100 dark:border-slate-800 flex flex-col items-center">
+                                            <span class="diagram-tag">Dimensión (D) mm</span>
+                                            <svg viewBox="0 0 200 200" class="interactive-svg femoral-axial-svg" width="100%" height="360">
+                                                <!-- 1. Femoral Component Axial Drawing Image -->
+                                                <image class="femoral-axial-img-el" href="croquis_femoral_axial_d.png?v=3" x="20" y="20" width="160" height="160" preserveAspectRatio="xMidYMid meet" />
+                                            </svg>
+                                        </div>
+ 
+                                        <!-- Coronal View (D1, V1, ØA) -->
+                                        <div class="svg-container py-4 flex flex-col items-center">
+                                            <span class="diagram-tag">VISTA CORONAL (D1, V1, ØA)</span>
+                                            <svg viewBox="0 0 240 260" class="interactive-svg femoral-coronal-svg" width="100%" height="440">
+                                                <defs>
+                                                    <pattern id="coronal-hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                                                        <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="1" />
+                                                    </pattern>
+                                                </defs>
+                                                
+                                                <!-- 1. Femoral Component Coronal Drawing Image (Fills from PDF) -->
+                                                <image class="femoral-coronal-img-el" href="croquis_femoral_coronal_flat.png?v=3" x="30" y="12" width="180" height="236" preserveAspectRatio="xMidYMid meet" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions no-print">
+                            <button type="button" class="btn btn-neutral prev-step flex items-center gap-2">
+                                <i data-lucide="arrow-left"></i>
+                                <span>Atrás</span>
+                            </button>
+                            <div class="flex-spacer"></div>
+                            <button type="button" class="btn btn-primary next-step flex items-center gap-2">
+                                <span>Siguiente: Parte Tibial</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: CONFIGURACIÓN TIBIAL -->
+                    <div class="form-step" data-step="3">
+                        <div class="split-layout">
+                            <div class="form-controls">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <div class="card-icon"><i data-lucide="layers"></i></div>
+                                        <div>
+                                            <h3 class="card-title">3. Reemplazo Tibial Proximal</h3>
+                                            <p class="card-subtitle">Alturas de bandeja tibial, aros y vástago tibial</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3.1 Largo de polietileno D2 -->
+                                    <div class="form-group mt-4">
+                                        <label class="label-group">3.1. Largo de polietileno en tibia (D2) mm <span class="req">*</span></label>
+                                        <div class="card-selector-grid cols-3">
+                                            <label class="selector-card" data-diagram-trigger="D2" data-val="60">
+                                                <input type="radio" name="tibial_d2" value="60" required>
+                                                <div class="selector-content"><span class="title">60 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="D2" data-val="90">
+                                                <input type="radio" name="tibial_d2" value="90">
+                                                <div class="selector-content"><span class="title">90 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="D2" data-val="120">
+                                                <input type="radio" name="tibial_d2" value="120">
+                                                <div class="selector-content"><span class="title">120 mm</span></div>
+                                            </label>
+                                            <label class="selector-card col-span-3" data-diagram-trigger="D2" data-val="otro">
+                                                <input type="radio" name="tibial_d2" id="tibial_d2_otro_radio" value="Otro">
+                                                <div class="selector-content flex-row justify-between items-center gap-3">
+                                                    <span class="title">Otro (mm)</span>
+                                                    <input type="number" id="tibial_d2_otro" name="tibial_d2_otro_val" placeholder="Medida..." min="1" max="500" disabled class="card-inline-input">
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <span class="error-msg">Seleccione largo (D2)</span>
+                                    </div>
+
+                                    <!-- 3.2 Aros Suplementarios Info -->
+                                    <div class="info-bubble mt-4">
+                                        <div class="bubble-icon"><i data-lucide="info"></i></div>
+                                        <div class="bubble-text">
+                                            <strong>3.2 Aros Suplementarios:</strong> El Reemplazo Proximal Tibial incluye 3 Aros suplementarios de diámetro <strong>Ø32 mm</strong>, de largos <strong>13, 16 y 19 mm</strong>.
+                                        </div>
+                                    </div>
+
+                                    <!-- 3.3 Largo del vástago Tibial V2 -->
+                                    <div class="form-group mt-6">
+                                        <label for="tibial_v2">3.3. Largo del vástago Tibial (V2) mm <span class="req">*</span></label>
+                                        <p class="field-desc">La medida se toma desde el polietileno en adelante según croquis.</p>
+                                        <div class="input-wrapper" data-diagram-trigger="V2">
+                                            <input type="number" id="tibial_v2" name="tibial_v2" placeholder="Ej. 110" min="1" max="400" required class="input-focused-trigger">
+                                            <span class="input-suffix">mm</span>
+                                        </div>
+                                        <span class="error-msg">Ingrese un largo para el vástago (V2)</span>
+                                    </div>
+
+                                    <!-- 3.4 Diámetro del vástago Tibial ØB -->
+                                    <div class="form-group mt-6">
+                                        <label class="label-group">3.4. Diámetro del vástago Tibial (ØB) mm <span class="req">*</span></label>
+                                        <div class="card-selector-grid cols-2">
+                                            <label class="selector-card" data-diagram-trigger="B" data-val="12">
+                                                <input type="radio" name="tibial_b" value="12 mm (Estándar)" required>
+                                                <div class="selector-content"><span class="title">12 mm <small>(Estándar)</small></span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="B" data-val="10.5">
+                                                <input type="radio" name="tibial_b" value="10,5 mm">
+                                                <div class="selector-content"><span class="title">10,5 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="B" data-val="11">
+                                                <input type="radio" name="tibial_b" value="11 mm">
+                                                <div class="selector-content"><span class="title">11 mm</span></div>
+                                            </label>
+                                            <label class="selector-card" data-diagram-trigger="B" data-val="12.5">
+                                                <input type="radio" name="tibial_b" value="12,5 mm (Especial)">
+                                                <div class="selector-content"><span class="title">12,5 mm <small>(Especial)</small></span></div>
+                                            </label>
+                                        </div>
+                                        <span class="error-msg">Seleccione diámetro (ØB)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SVG TIBIAL DIAGRAMS -->
+                            <div class="visualizer no-print">
+                                <div class="visualizer-sticky">
+                                    <div class="visualizer-card">
+                                        <div class="visualizer-header">
+                                            <i data-lucide="eye" class="text-secondary"></i>
+                                            <h4>Croquis Tibial Interactivo</h4>
+                                        </div>
+                                        
+                                        <!-- Coronal View (D2, V2, ØB) -->
+                                        <div class="svg-container py-4 flex flex-col items-center justify-center min-h-[300px]">
+                                            <span class="diagram-tag">VISTA CORONAL (D2, V2, ØB)</span>
+                                            <svg viewBox="0 0 240 260" class="interactive-svg tibial-coronal-svg" width="100%" height="480">
+                                                <!-- 1. Tibial Component Coronal Drawing Image -->
+                                                <image class="tibial-coronal-img-el" href="croquis_tibial_coronal.png?v=2" x="25" y="20" width="190" height="220" preserveAspectRatio="xMidYMid meet" />
+
+                                                <!-- Dimension line for D2 (Tibial poly/tray height) -->
+                                                <g class="svg-dim-group dim-D2">
+                                                    <line x1="190" y1="55" x2="190" y2="98" class="dim-line" stroke="currentColor" stroke-width="1.5" />
+                                                    <line x1="160" y1="55" x2="195" y2="55" class="helper-line" stroke="currentColor" stroke-width="1" />
+                                                    <line x1="140" y1="98" x2="195" y2="98" class="helper-line" stroke="currentColor" stroke-width="1" />
+                                                    <path d="M 190,55 L 187,63 L 193,63 Z" class="arrow" fill="currentColor"/>
+                                                    <path d="M 190,98 L 187,90 L 193,90 Z" class="arrow" fill="currentColor"/>
+                                                    <rect x="195" y="65" width="42" height="20" rx="4" fill="var(--card-bg)" class="text-bg"/>
+                                                    <text x="200" y="79" class="dim-text text-start" font-weight="700" font-size="10">D2:--</text>
+                                                </g>
+
+                                                <!-- Dimension line for V2 (Stem length) -->
+                                                <g class="svg-dim-group dim-V2">
+                                                    <line x1="20" y1="98" x2="20" y2="220" class="dim-line" stroke="currentColor" stroke-width="1.5" />
+                                                    <line x1="15" y1="98" x2="90" y2="98" class="helper-line" stroke="currentColor" stroke-width="1" />
+                                                    <line x1="15" y1="220" x2="90" y2="220" class="helper-line" stroke="currentColor" stroke-width="1" />
+                                                    <path d="M 20,98 L 17,106 L 23,106 Z" class="arrow" fill="currentColor"/>
+                                                    <path d="M 20,220 L 17,212 L 23,212 Z" class="arrow" fill="currentColor"/>
+                                                    <rect x="1" y="148" width="46" height="20" rx="4" fill="var(--card-bg)" class="text-bg"/>
+                                                    <text x="20" y="162" class="dim-text" text-anchor="middle" font-weight="700" font-size="10">V2:--</text>
+                                                </g>
+
+                                                <!-- Dimension line for ØB (Stem diameter) -->
+                                                <g class="svg-dim-group dim-B">
+                                                    <line x1="94" y1="240" x2="106" y2="240" class="dim-line" stroke="currentColor" stroke-width="1.5" />
+                                                    <line x1="94" y1="215" x2="94" y2="245" class="helper-line" stroke="currentColor" stroke-width="1" />
+                                                    <line x1="106" y1="215" x2="106" y2="245" class="helper-line" stroke="currentColor" stroke-width="1" />
+                                                    <!-- Outside indicator lines -->
+                                                    <line x1="75" y1="240" x2="94" y2="240" stroke="currentColor" stroke-width="1.2"/>
+                                                    <line x1="106" y1="240" x2="125" y2="240" stroke="currentColor" stroke-width="1.2"/>
+                                                    <path d="M 94,240 L 86,237 L 86,243 Z" fill="currentColor"/>
+                                                    <path d="M 106,240 L 114,237 L 114,243 Z" fill="currentColor"/>
+                                                    <rect x="80" y="244" width="40" height="15" rx="3" fill="var(--card-bg)" class="text-bg"/>
+                                                    <text x="100" y="254" class="dim-text" text-anchor="middle" font-weight="700" font-size="9">ØB:--</text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions no-print">
+                            <button type="button" class="btn btn-neutral prev-step flex items-center gap-2">
+                                <i data-lucide="arrow-left"></i>
+                                <span>Atrás</span>
+                            </button>
+                            <div class="flex-spacer"></div>
+                            <button type="button" class="btn btn-primary next-step flex items-center gap-2">
+                                <span>Siguiente: Conformidad</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: OBSERVACIONES Y FIRMAS -->
+                    <div class="form-step" data-step="4">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon"><i data-lucide="message-square"></i></div>
+                                <div>
+                                    <h3 class="card-title">Observaciones Especiales</h3>
+                                    <p class="card-subtitle">Cualquier indicación adicional o requerimiento personalizado para fabricación</p>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mt-4">
+                                <label for="observations">Observaciones</label>
+                                <textarea id="observations" name="observations" rows="5" placeholder="Escriba aquí los detalles adicionales de fabricación o requerimientos específicos del instrumental..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Signatures Grid -->
+                        <div class="grid grid-cols-2 gap-6 mt-6">
+                            <!-- Confecciona Signature Pad -->
+                            <div class="card">
+                                <div class="card-header justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="card-icon"><i data-lucide="pen-tool"></i></div>
+                                        <div>
+                                            <h3 class="card-title">Confecciona</h3>
+                                            <p class="card-subtitle">Firma del responsable técnico de carga</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" id="clear-sig-confecciona" class="btn btn-sm btn-outline no-print">Limpiar</button>
+                                </div>
+                                
+                                <div class="signature-area mt-4">
+                                    <canvas id="sig-canvas-confecciona" class="sig-canvas" height="150"></canvas>
+                                    <div class="sig-placeholder">Dibuje su firma aquí</div>
+                                    <input type="hidden" id="signature-confecciona" name="signature_confecciona">
+                                </div>
+
+                                <div class="grid grid-cols-1 gap-4 mt-4">
+                                    <div class="form-group">
+                                        <label for="confecciona-name">Aclaración Nombre <span class="req">*</span></label>
+                                        <input type="text" id="confecciona-name" name="confecciona_name" placeholder="Nombre de quien confecciona" required>
+                                        <span class="error-msg">Ingrese la aclaración</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Aprueba Signature Pad -->
+                            <div class="card">
+                                <div class="card-header justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="card-icon"><i data-lucide="check-square"></i></div>
+                                        <div>
+                                            <h3 class="card-title">Aprueba</h3>
+                                            <p class="card-subtitle">Firma del cirujano o director médico</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" id="clear-sig-aprueba" class="btn btn-sm btn-outline no-print">Limpiar</button>
+                                </div>
+                                
+                                <div class="signature-area mt-4">
+                                    <canvas id="sig-canvas-aprueba" class="sig-canvas" height="150"></canvas>
+                                    <div class="sig-placeholder">Dibuje su firma aquí</div>
+                                    <input type="hidden" id="signature-aprueba" name="signature_aprueba">
+                                </div>
+
+                                <div class="grid grid-cols-1 gap-4 mt-4">
+                                    <div class="form-group">
+                                        <label for="aprueba-name">Aclaración Nombre <span class="req">*</span></label>
+                                        <input type="text" id="aprueba-name" name="aprueba_name" placeholder="Nombre de quien aprueba" required>
+                                        <span class="error-msg">Ingrese la aclaración</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary block for quick review -->
+                        <div class="card mt-6 no-print summary-card-check">
+                            <div class="card-header">
+                                <div class="card-icon"><i data-lucide="check-circle-2" class="text-accent"></i></div>
+                                <div>
+                                    <h3 class="card-title">Resumen de Carga</h3>
+                                    <p class="card-subtitle">Verifique la información antes de imprimir y firmar</p>
+                                </div>
+                            </div>
+                            <div class="summary-details mt-4 text-sm text-slate-600 dark:text-slate-400">
+                                <p>Al hacer clic en <strong>"Imprimir / Guardar PDF"</strong> se validarán todos los campos, se generará la visualización optimizada y se abrirá el gestor de impresión de su sistema para que pueda guardarlo como PDF o imprimirlo en papel.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-actions no-print mt-6">
+                            <button type="button" class="btn btn-neutral prev-step flex items-center gap-2">
+                                <i data-lucide="arrow-left"></i>
+                                <span>Atrás</span>
+                            </button>
+                            <div class="flex-spacer"></div>
+                            <button type="submit" class="btn btn-accent flex items-center gap-2">
+                                <i data-lucide="printer"></i>
+                                <span>Finalizar e Imprimir / PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- PRINT VIEW (Only displayed when window.print() is active) -->
+    <div class="print-only print-document-layout">
+        
+        <!-- SECTION 1: SOLICITANTE -->
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th colspan="4" class="print-th">INFORMACIÓN DEL SOLICITANTE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="print-label" style="width: 25%;">Nombre del Servicio:</td>
+                    <td class="print-value" colspan="3" id="p-service-name"></td>
+                </tr>
+                <tr>
+                    <td class="print-label">Cirujano:</td>
+                    <td class="print-value" id="p-surgeon-name" style="width: 35%;"></td>
+                    <td class="print-label" style="width: 20%;">Fecha de Cirugía:</td>
+                    <td class="print-value" id="p-surgery-date" style="width: 20%;"></td>
+                </tr>
+                <tr>
+                    <td class="print-label">Nombre del Paciente:</td>
+                    <td class="print-value" colspan="3" id="p-patient-name"></td>
+                </tr>
+                <tr>
+                    <td class="print-label">Edad:</td>
+                    <td class="print-value" id="p-patient-age"></td>
+                    <td class="print-label">Sexo:</td>
+                    <td class="print-value" id="p-patient-sex"></td>
+                </tr>
+                <tr>
+                    <td class="print-label">Peso:</td>
+                    <td class="print-value" colspan="3" id="p-patient-weight"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 15px; margin-bottom: 15px; font-size: 8px; font-weight: 700; color: #b91c1c; border: 1.5px solid #fecaca; background-color: #fef2f2; padding: 8px; border-radius: 4px; text-transform: uppercase; text-align: center; letter-spacing: 0.5px; line-height: 1.3;">
+            IMPORTANTE: El formulario debe completarse en su totalidad. La falta de información puede generar demoras o la devolución del mismo. No se avanzará con el proceso de fabricación hasta que todos los campos estén debidamente completos.
+        </div>
+
+        <!-- SECTION 2 & 3: ESPECIFICACIONES TÉCNICAS (PAGE 2 CONTENT INTEGRATED ELEGANTLY) -->
+        <div class="print-specifications-container" style="page-break-before: always; margin-top: 20px;">
+            <div class="print-header-top">
+                <div class="print-logo-box">
+                    <svg viewBox="0 0 100 100" width="30" height="30" style="color: #1c3f87;">
+                        <polygon points="50,15 15,80 85,80" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+                        <polygon points="50,32 30,70 70,70" fill="currentColor"/>
+                    </svg>
+                    <div style="font-size: 13px; font-weight: 800; font-family: 'Outfit', sans-serif; color: #1c3f87;">VILLALBA</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 11px; font-weight: 800; color: #1c3f87;">CONFIGURACIÓN TÉCNICA DE IMPLANTE</div>
+                    <div style="font-size: 7px; font-weight: 700; color: #64748b;" id="p-ref-form">FORMULARIO N°: -</div>
+                </div>
+            </div>
+            
+            <p style="font-size: 9px; margin-top: 10px; font-weight: 600; color: #334155;">La Endoprótesis Modular comprende de una parte femoral y otra tibial. A continuación se detallan las especificaciones seleccionadas:</p>
+
+            <div style="display: grid; grid-template-cols: 1fr 1fr; gap: 20px; margin-top: 10px; height: 100%;">
+                
+                <!-- FEMORAL COLUMN -->
+                <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; background: #fff;">
+                    <h3 style="font-size: 10px; font-weight: 800; color: #1c3f87; border-bottom: 2px solid #1c3f87; padding-bottom: 4px; margin-bottom: 8px; text-transform: uppercase;">1. ESPECIFICACIÓN FEMORAL</h3>
+                    
+                    <table class="print-mini-table">
+                        <tr>
+                            <td class="lbl">1.1. Orientación:</td>
+                            <td class="val highlight" id="p-fem-orientation"></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">1.2. Dimensión (D):</td>
+                            <td class="val highlight" id="p-fem-d"></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">2.1. Largo Polietileno en fémur (D1):</td>
+                            <td class="val highlight" id="p-fem-d1"></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">2.2. Aros Suplementarios:</td>
+                            <td class="val">Incluye 3 aros (Ø36.5 mm, largos 13, 16 y 19 mm)</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">2.3. Largo Vástago Femoral (V1):</td>
+                            <td class="val highlight" id="p-fem-v1"></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">2.4. Diámetro Vástago Femoral (ØA):</td>
+                            <td class="val highlight" id="p-fem-a"></td>
+                        </tr>
+                    </table>
+
+                    <div style="text-align: center; margin-top: 15px;" id="print-svg-fem-dest">
+                        <!-- Cloned Femoral coronal SVG will be injected here during print rendering -->
+                    </div>
+                </div>
+
+                <!-- TIBIAL COLUMN -->
+                <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; background: #fff;">
+                    <h3 style="font-size: 10px; font-weight: 800; color: #1c3f87; border-bottom: 2px solid #1c3f87; padding-bottom: 4px; margin-bottom: 8px; text-transform: uppercase;">2. ESPECIFICACIÓN TIBIAL</h3>
+
+                    <table class="print-mini-table">
+                        <tr>
+                            <td class="lbl">3.1. Largo Polietileno en tibia (D2):</td>
+                            <td class="val highlight" id="p-tib-d2"></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">3.2. Aros Suplementarios:</td>
+                            <td class="val">Incluye 3 aros (Ø32 mm, largos 13, 16 y 19 mm)</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">3.3. Largo Vástago Tibial (V2):</td>
+                            <td class="val highlight" id="p-tib-v2"></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">3.4. Diámetro Vástago Tibial (ØB):</td>
+                            <td class="val highlight" id="p-tib-b"></td>
+                        </tr>
+                    </table>
+
+                    <div style="text-align: center; margin-top: 25px;" id="print-svg-tib-dest">
+                        <!-- Cloned Tibial coronal SVG will be injected here during print rendering -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- OBSERVATIONS & SIGNATURES IN PRINT -->
+            <div style="margin-top: 20px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; page-break-inside: avoid;">
+                <h3 style="font-size: 9px; font-weight: 800; color: #1c3f87; border-bottom: 1.5px solid #1c3f87; padding-bottom: 3px; margin-bottom: 6px; text-transform: uppercase;">3. OBSERVACIONES Y CONFORMIDAD</h3>
+                <div style="font-size: 8px; min-height: 45px; border: 1px solid #e2e8f0; border-radius: 4px; padding: 6px; background-color: #f8fafc; line-height: 1.4; margin-bottom: 15px;" id="p-observations">
+                    Sin observaciones particulares.
+                </div>
+
+                <div style="display: grid; grid-template-cols: 1fr 1fr; gap: 30px;">
+                    <!-- Confecciona Block -->
+                    <div style="text-align: center; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                        <span style="font-size: 8px; font-weight: 800; color: #475569; display: block; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px; text-transform: uppercase;">Confecciona</span>
+                        <div style="height: 60px; display: flex; align-items: center; justify-content: center;" id="p-sig-confecciona-img">
+                            <!-- Drawn signature image will be injected here -->
+                        </div>
+                        <div style="border-top: 1px dashed #cbd5e1; margin-top: 4px; padding-top: 4px;">
+                            <div style="font-size: 8px; font-weight: 700; color: #1e293b;" id="p-confecciona-name">-</div>
+                            <div style="font-size: 6px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Responsable de Carga / Firma</div>
+                        </div>
+                    </div>
+
+                    <!-- Aprueba Block -->
+                    <div style="text-align: center; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px;">
+                        <span style="font-size: 8px; font-weight: 800; color: #475569; display: block; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px; text-transform: uppercase;">Aprueba</span>
+                        <div style="height: 60px; display: flex; align-items: center; justify-content: center;" id="p-sig-aprueba-img">
+                            <!-- Drawn signature image will be injected here -->
+                        </div>
+                        <div style="border-top: 1px dashed #cbd5e1; margin-top: 4px; padding-top: 4px;">
+                            <div style="font-size: 8px; font-weight: 700; color: #1e293b;" id="p-aprueba-name">-</div>
+                            <div style="font-size: 6px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Cirujano / Director Médico / Firma</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; border-top: 1px solid #e2e8f0; padding-top: 10px;">
+                <div style="font-size: 6px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">© 2026 Villalba Medical S.A. | Trazabilidad de Dispositivos Médicos ANMAT</div>
+                <div style="font-size: 6px; font-weight: 700; color: #94a3b8;" id="p-print-timestamp"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="index.js"></script>
+</body>
+</html>
